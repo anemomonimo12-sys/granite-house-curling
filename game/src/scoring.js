@@ -45,8 +45,12 @@ export function settleEnd(stones, hammerTeam) {
   const nextHammer = 1 - counting.team; // the conceding team gets last stone
   return {
     points, nextHammer, blank: false,
-    verdict: counting.count === 1
-      ? 'One point, and the hammer changes hands.'
-      : `${counting.count} points — a big end, and the hammer changes hands.`,
+    verdict: counting.team !== hammerTeam
+      ? (counting.count === 1
+          ? 'A steal! One point against the hammer.'
+          : `A steal of ${counting.count}! Scored without the hammer.`)
+      : (counting.count === 1
+          ? 'One point, and the hammer changes hands.'
+          : `${counting.count} points — a big end, and the hammer changes hands.`),
   };
 }
